@@ -14,15 +14,3 @@ function setLanguage(next) {
 
 languageButton.addEventListener('click', () => setLanguage(language === 'zh' ? 'en' : 'zh'));
 setLanguage(language);
-document.querySelector('#year').textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach((node) => observer.observe(node));

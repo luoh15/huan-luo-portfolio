@@ -10,6 +10,6 @@ python3 -m http.server 4173
 
 Then open `http://localhost:4173`.
 
-## GitLab Pages
+## GitHub Pages
 
-The included `.gitlab-ci.yml` publishes this static site through GitLab Pages. Push the repository to GitLab, wait for the `pages` pipeline to succeed, then open **Deploy > Pages** in the GitLab project to find the public URL.
+Push this repository to GitHub, then open **Settings > Pages** and choose **Deploy from a branch**. Select the `main` branch and `/ (root)` folder. The site will be available at `https://<username>.github.io/<repository>/`.
