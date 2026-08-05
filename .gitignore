@@ -1,0 +1,4 @@
+.DS_Store
+.cv_template_work_*/
+node_modules/
+dist/
