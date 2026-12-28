@@ -2,108 +2,287 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="罗欢，医学图像算法负责人，专注血管分割、图像配准、4D CTA 与医学影像产品落地。">
-  <title>罗欢 | 医学图像算法负责人</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>罗欢 Huan Luo｜医学影像算法负责人</title>
+  <meta name="description" content="罗欢的个人简历与研究成果。重点介绍术前 4D CTA 与术中 DSA 动态融合、TAVI 规划、主动脉夹层分割及血管建模。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://luoh15.github.io/huan-luo-portfolio/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="罗欢 Huan Luo | Medical Imaging Algorithm Lead">
+  <meta property="og:description" content="4D CTA–DSA 动态融合、心血管影像分析与术前规划。">
+  <meta property="og:url" content="https://luoh15.github.io/huan-luo-portfolio/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261228">
+  <script src="script.js?v=20261228" defer></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="name" href="#top">罗欢 <span>HUAN LUO</span></a>
-    <nav aria-label="主导航">
-      <a href="#experience" data-zh="工作经历" data-en="Experience">工作经历</a>
-      <a href="#projects" data-zh="成果展示" data-en="Projects">成果展示</a>
-      <a href="#education" data-zh="教育科研" data-en="Education">教育科研</a>
-    </nav>
-    <button class="language" type="button" aria-label="Switch language">中 / EN</button>
+<body id="top">
+  <a class="skip" href="#profile" data-en="Skip to profile">跳到个人简介</a>
+  <header class="mast">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="罗欢 Huan Luo"><img src="assets/mark.svg" width="35" height="35" alt="">Huan Luo</a>
+      <nav id="main-nav" aria-label="页面导航" data-label-en="Main navigation">
+        <a href="#projects" data-en="Projects">代表项目</a>
+        <a href="#experience" data-en="Experience">工作经历</a>
+        <a href="#education" data-en="Education">教育与科研</a>
+        <a href="#publications" data-en="Publications &amp; patents">论文与专利</a>
+      </nav>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="语言 / Language">
+          <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="导航菜单" data-label-en="Navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
-
-  <main id="top" class="page">
-    <section class="intro">
+  <main>
+    <div id="profile" class="hero wrap">
+      <section class="intro" aria-labelledby="name">
+        <h1 id="name"><span data-en="Huan Luo">罗欢</span> <em data-en="罗欢">Huan Luo</em></h1>
+        <p class="position" data-en="Medical Imaging Algorithm Lead">医学影像算法负责人</p>
+        <p class="bio" data-en="I lead a team of seven at Boea Wisdom, developing algorithms for five imaging products. I designed and implemented the core algorithms for 4D CTA–DSA fusion.">我在柏意慧心带领 7 人团队，为 5 款医学影像产品开发算法。我主导了 CTA 与 DSA 动态融合方案设计，并亲自实现核心算法。</p>
+        <address class="contact">
+          <a href="mailto:huanluo15@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>huanluo15@gmail.com</a>
+          <a href="tel:+8613706603516"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2Z"/></svg>+86 137 0660 3516</a>
+        </address>
+        <div class="downloads">
+          <a class="button" href="assets/resume/Huan-Luo-CV-CN.pdf" hreflang="zh-CN" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v12M7.5 10l4.5 4.5 4.5-4.5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            <span data-en="Chinese CV">中文简历</span><small>PDF</small>
+          </a>
+          <a class="button outline" href="assets/resume/Huan-Luo-CV-EN.pdf" hreflang="en" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v12M7.5 10l4.5 4.5 4.5-4.5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            <span data-en="English CV">英文简历</span><small>PDF</small>
+          </a>
+        </div>
+      </section>
+      <figure class="demo" id="fusion" aria-labelledby="viewer-title">
+        <figcaption class="demo-top">
+          <strong id="viewer-title" data-en="4D CTA–DSA fusion">4D CTA 与 DSA 动态融合</strong>
+          <span class="study" data-en="Research prototype">离线研究原型</span>
+        </figcaption>
+        <div class="viewer" id="viewer">
+          <div class="media">
+            <video id="fusion-video" preload="none" muted loop playsinline width="1120" height="560" controls
+              poster="assets/fusion/stent-wide.webp" src="assets/fusion/stent-wide.mp4"
+              aria-label="支架收缩态与动态释放仿真对照" aria-describedby="fusion-note"></video>
+            <div class="comparison" aria-hidden="true">
+              <span id="left-caption">收缩态支架</span><span id="right-caption">支架释放仿真</span>
+            </div>
+            <p class="play-error" role="status" hidden><a id="fallback" href="assets/fusion/stent-wide.mp4" data-en="Open video">直接打开视频</a></p>
+          </div>
+          <div class="playbar" hidden>
+            <button type="button" id="play" aria-label="播放">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 4 20 12 6 20Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+            </button>
+            <input id="scrub" type="range" min="1" max="82" value="54" step="1" aria-label="当前帧" data-label-en="Current frame">
+            <span id="frame-count">54 / 82</span>
+            <button type="button" id="speed" aria-label="切换播放速度" data-label-en="Change playback speed">1×</button>
+            <button type="button" id="expand" aria-label="放大对照" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" class="expand-icon"/><path d="M3 3l18 18M3 21 21 3" class="close-icon"/></svg>
+            </button>
+          </div>
+          <div class="select-row" hidden>
+            <div class="switch" role="group" aria-label="仿真过程" data-label-en="Simulation">
+              <button type="button" data-phase="stent" aria-pressed="true" data-en="Deployment">支架释放</button>
+              <button type="button" data-phase="balloon" aria-pressed="false" data-en="Post-dilation">球囊后扩张</button>
+            </div>
+            <div class="switch" role="group" aria-label="造影视角" data-label-en="DSA view">
+              <button type="button" data-view="wide" aria-pressed="true" data-en="View A">视角 A</button>
+              <button type="button" data-view="detail" aria-pressed="false" data-en="View B">视角 B</button>
+            </div>
+          </div>
+          <p class="note" id="fusion-note" data-en="The blue mesh shows the simulated stent. Frames are paired by progress, not synchronized in real time. Alignment is preliminary.">蓝色网格为仿真支架。仿真与造影按进度配对，非实时同步，配准效果仍待验证。</p>
+        </div>
+      </figure>
+    </div>
+    <dialog id="enlarged" aria-label="放大影像对照" data-label-en="Enlarged comparison"></dialog>
+    <section class="focus" id="projects" aria-labelledby="fusion-heading">
+      <div class="wrap">
+        <div class="eyebrow" data-en="Featured project">重点项目</div>
+        <h2 id="fusion-heading" data-en="Fusing preoperative 4D CTA with intraoperative DSA">术前 4D CTA 与术中 DSA 动态融合</h2>
+        <div class="research-layout">
+          <div>
+            <p data-en="The goal was to show a moving 3D aortic model on 2D angiography. I developed the 2D/3D registration and cardiac phase synchronization algorithms. With Changhai Hospital, I tested alignment using bony landmarks and refined device localization based on clinical feedback.">如何让术前三维主动脉模型跟上术中二维造影里的心脏运动？我开发了 2D/3D 配准与心动相位同步算法，并与长海医院合作，用骨性标记验证配准效果，根据临床反馈改进介入器械定位。</p>
+            <p data-en="Using 14 CTA phases, I reconstructed a continuously moving 3D aorta and estimated its pose from DICOM projection geometry. Without a synchronized ECG, I used optical flow to track the aortic root in DSA and select the corresponding cardiac phase for each frame.">我用 14 个 CTA 时相重建连续运动的三维主动脉模型，根据 DICOM 投照几何估计六自由度位姿。在没有同步心电信号的情况下，利用光流跟踪 DSA 中主动脉根部的运动，估计每一帧对应的心动相位。</p>
+            <a class="text-link" href="#fusion" data-en="View the simulation comparison">查看动态融合对照</a>
+          </div>
+          <div class="findings">
+            <div>
+              <h3 data-en="Aortic root trajectory RMSE">主动脉根部运动轨迹均方根误差</h3>
+              <p class="metric"><span>6.46</span><i data-en="to">降至</i>2.20 <small data-en="px">像素</small></p>
+              <p data-en="Six DSA sequences, 317 frames in total. This comparison uses a single sequence before and after phase correction.">共完成 6 段 DSA、317 帧的融合。此处比较其中一段序列在心动相位优化前后的结果。</p>
+            </div>
+            <div>
+              <h3 data-en="Median 2D projection residual at the stent tip">支架末端二维投影残差中位数</h3>
+              <p class="metric"><span>2.23</span><i data-en="to">降至</i>0.57 <small data-en="px">像素</small></p>
+              <p data-en="A separate experiment used 20 held-out frames from one acquisition. The result measures local 2D alignment, not clinical navigation accuracy.">另一组实验在同一序列中留出 20 帧复核局部校正效果。该指标仅反映二维投影贴合程度，不代表临床导航精度。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" aria-labelledby="other-heading">
+      <h2 id="other-heading" data-en="Other projects">其他代表项目</h2>
+      <div class="project-list">
+        <article>
+          <h3 data-en="TAVI planning">经导管主动脉瓣植入术前规划</h3>
+          <p class="meta">DetecMicro / MediFit</p>
+          <p data-en="Detected aortic cusp nadirs in all 206 test cases with a mean error of 1.79 mm on 162 annotated cases. Reduced average inference time from 2.34 s to 1.33 s and released the C++ version after regression testing on 267 cases.">206 例测试均成功定位窦底点，162 例标注数据的平均定位误差为 1.79 mm。平均预测耗时从 2.34 秒降至 1.33 秒，完成 267 例回归测试后发布 C++ 版本。</p>
+          <p data-en="Developed leaflet length and coronary ostium measurements that met product acceptance criteria. Current work covers deployed stent meshes and graft modeling.">瓣叶长度测量和冠脉开口定位达到产品验收标准。目前正在开发支架释放后的表面网格生成与覆膜建模功能。</p>
+        </article>
+        <article>
+          <h3 data-en="Aortic dissection and vascular modeling">主动脉夹层分割与血管建模</h3>
+          <p class="meta" data-en="CTA segmentation and centerlines">CTA 分割与中心线提取</p>
+          <p data-en="Achieved Dice scores of 0.933 for the true lumen and 0.935 for the false lumen. Reworked centerline extraction across six anatomical regions and reduced skeletonization time from 10 to 4 seconds.">主动脉夹层真腔与假腔的分割 Dice 分别为 0.933 和 0.935。重构 6 个解剖部位的中心线提取流程，骨架化耗时从 10 秒降至 4 秒。</p>
+          <p data-en="For low-contrast CTA, a multi-seed method reduced abdominal aorta extraction time from 20 to 3 seconds and memory use from 2,113 to 360 MB.">针对低对比度 CTA，使用多种子点法将腹主动脉提取耗时从 20 秒降至 3 秒，内存占用从 2,113 MB 降至 360 MB。</p>
+        </article>
+      </div>
+      <details id="gallery">
+        <summary data-en="4D CTA registration and 3D models">4D CTA 配准前后对照与三维模型</summary>
+        <div class="gallery">
+          <figure><img width="640" height="405" loading="lazy" src="assets/vessel-before.gif" alt="配准前的血管横截面" data-alt-en="Vessel cross-section before registration"><figcaption data-en="Before registration">血管配准前</figcaption></figure>
+          <figure><img width="640" height="387" loading="lazy" src="assets/vessel-after.gif" alt="配准后的血管横截面" data-alt-en="Vessel cross-section after registration"><figcaption data-en="After registration">血管配准后</figcaption></figure>
+          <figure><img width="640" height="360" loading="lazy" src="assets/vessel-model.gif" alt="三维血管模型" data-alt-en="3D vessel model"><figcaption data-en="Vessel model">血管模型</figcaption></figure>
+          <figure><img width="640" height="360" loading="lazy" src="assets/heart-registration.gif" alt="心脏配准动态模型" data-alt-en="Cardiac motion model"><figcaption data-en="Cardiac registration">心脏配准</figcaption></figure>
+        </div>
+      </details>
+    </section>
+    <section id="experience" class="wrap section cv-block">
+      <h2 data-en="Experience">工作经历</h2>
       <div>
-        <p class="kicker" data-zh="医学图像算法负责人" data-en="MEDICAL IMAGING ALGORITHM LEAD">医学图像算法负责人</p>
-        <h1 data-zh="罗欢" data-en="Huan Luo">罗欢</h1>
-        <p class="summary" data-zh="5 年以上血管分割、图像配准、4D CTA 分析、DSA/CTA 融合及几何建模经验。带领 6 人团队交付 4 款医学影像软件产品，其中包含 NMPA 三类医疗器械软件，并支持多中心临床科研项目。" data-en="Medical imaging algorithm lead with 5+ years of experience in vascular segmentation, image registration, 4D CTA analysis, DSA/CTA fusion, and geometric modeling. Led a six-person team delivering four medical imaging products, including NMPA Class III-certified software.">5 年以上血管分割、图像配准、4D CTA 分析、DSA/CTA 融合及几何建模经验。带领 6 人团队交付 4 款医学影像软件产品，其中包含 NMPA 三类医疗器械软件，并支持多中心临床科研项目。</p>
-      </div>
-      <address>
-        <a href="mailto:huanluo15@gmail.com">huanluo15@gmail.com</a>
-        <a href="tel:+8613706603516">+86 137 0660 3516</a>
-        <span data-zh="浙江杭州" data-en="Hangzhou, China">浙江杭州</span>
-      </address>
-    </section>
-
-    <section class="facts" aria-label="职业概览">
-      <div><strong>5+</strong><span data-zh="年行业经验" data-en="Years of experience">年行业经验</span></div>
-      <div><strong>6</strong><span data-zh="人团队管理" data-en="Engineers led">人团队管理</span></div>
-      <div><strong>4</strong><span data-zh="款产品交付" data-en="Products delivered">款产品交付</span></div>
-      <div><strong>4</strong><span data-zh="项第一发明人专利" data-en="First-inventor patents">项第一发明人专利</span></div>
-    </section>
-
-    <section class="resume-section skills">
-      <h2 data-zh="核心技能" data-en="Core expertise">核心技能</h2>
-      <div class="skill-list">
-        <p><b data-zh="编程" data-en="Programming">编程</b><span>Python · MATLAB · R · C++</span></p>
-        <p><b data-zh="医学影像" data-en="Medical imaging">医学影像</b><span>CTA · MRI · DSA/CTA Fusion · 3D Slicer</span></p>
-        <p><b data-zh="算法" data-en="Methods">算法</b><span>nnU-Net v2 · Segmentation · Registration · NURBS · Mesh Processing · Centerline</span></p>
-      </div>
-    </section>
-
-    <section id="experience" class="resume-section">
-      <h2 data-zh="工作经历" data-en="Experience">工作经历</h2>
-      <div class="entries">
-        <article class="entry">
-          <div class="entry-meta"><time data-zh="2022.11 — 至今" data-en="Nov 2022 — Present">2022.11 — 至今</time><span data-zh="杭州" data-en="Hangzhou">杭州</span></div>
-          <div class="entry-body">
-            <h3 data-zh="医学图像算法组组长" data-en="Team Lead, Medical Imaging Algorithms">医学图像算法组组长</h3>
-            <p class="company" data-zh="柏意慧心（杭州）网络科技有限公司" data-en="Boea Wisdom (Hangzhou) Network Technology Co., Ltd.">柏意慧心（杭州）网络科技有限公司</p>
-            <ul>
-              <li data-zh="带领 6 人算法团队开发维护 DetecMicro、DetecModeling、DetecFluid、DetecX；DetecMicro 获 NMPA 三类医疗器械软件认证。" data-en="Led a six-person team responsible for four core products; DetecMicro received NMPA Class III medical device software certification.">带领 6 人算法团队开发维护 DetecMicro、DetecModeling、DetecFluid、DetecX；DetecMicro 获 NMPA 三类医疗器械软件认证。</li>
-              <li data-zh="优化低对比度血管 CTA 提取，腹主动脉处理时间由 20 秒降至 3 秒，内存由 2,113 MB 降至 360 MB。" data-en="Optimized low-contrast vascular CTA extraction, reducing abdominal aorta runtime from 20s to 3s and memory from 2,113 MB to 360 MB.">优化低对比度血管 CTA 提取，腹主动脉处理时间由 20 秒降至 3 秒，内存由 2,113 MB 降至 360 MB。</li>
-              <li data-zh="实现主动脉夹层真假腔 AI 分离，Dice 达到 0.933 / 0.935；完成 6 个解剖部位中心线算法重构。" data-en="Developed AI true/false lumen separation for aortic dissection with Dice scores of 0.933 / 0.935; re-architected centerline extraction across six anatomical regions.">实现主动脉夹层真假腔 AI 分离，Dice 达到 0.933 / 0.935；完成 6 个解剖部位中心线算法重构。</li>
-              <li data-zh="支持 3 家医院科研项目，覆盖 200 例夹层与破口分析、250+ 例血管周围脂肪提取，并参与 7 项专利交底。" data-en="Supported research at three hospitals, including 200 dissection cases and 250+ perivascular fat cases; contributed to seven patent disclosures in 2025.">支持 3 家医院科研项目，覆盖 200 例夹层与破口分析、250+ 例血管周围脂肪提取，并参与 7 项专利交底。</li>
-            </ul>
-          </div>
+        <h3 class="employer" data-en="Boea Wisdom (Hangzhou) Network Technology Co., Ltd.">柏意慧心（杭州）网络科技有限公司</h3>
+        <article class="role">
+          <div class="row"><h3 data-en="Team Lead, Medical Imaging Algorithms">医学图像算法组组长</h3><span class="period" data-en="Nov 2022 – Present">2022.11 – 至今</span></div>
+          <ul>
+            <li data-en="Lead a team of seven delivering algorithms for DetecMicro, DetecModeling, DetecFluid, DetecX and MediFit. DetecMicro has Class III medical device registration from China’s NMPA.">带领 7 人团队交付 DetecMicro、DetecModeling、DetecFluid、DetecX 和 MediFit 的算法模块。其中 DetecMicro 获国家药监局三类医疗器械注册。</li>
+            <li data-en="Coordinate engineering and research priorities with product teams and hospitals. Established shared code ownership, GitLab versioning, regression test sets and release documentation.">统筹产品迭代与医院科研需求，推动多人共同维护算法模块。建立 GitLab 版本管理、回归测试与接口文档交付流程。</li>
+            <li data-en="Released pulmonary artery, thrombus, TAVR and TPVR segmentation modules. Verified Dice scores of at least 0.99 between deployed masks and the Python reference.">组织肺动脉、血栓、TAVR、TPVR 分割模块联调和发版。部署版本与 Python 基准的分割结果一致性达到 Dice ≥ 0.99。</li>
+            <li data-en="Worked with three hospitals to analyze 200 aortic dissections and entry tears. Measured more than ten perivascular fat features across 250+ cases.">与 3 家医院合作分析 200 例主动脉夹层及破口，从 250 余例影像中提取血管周围脂肪体积、厚度等 10 余项指标。</li>
+          </ul>
         </article>
-        <article class="entry">
-          <div class="entry-meta"><time>2021.03 — 2022.11</time><span data-zh="杭州" data-en="Hangzhou">杭州</span></div>
-          <div class="entry-body">
-            <h3 data-zh="医学图像算法工程师" data-en="Medical Imaging Algorithm Engineer">医学图像算法工程师</h3>
-            <p class="company" data-zh="柏意慧心（杭州）网络科技有限公司" data-en="Boea Wisdom (Hangzhou) Network Technology Co., Ltd.">柏意慧心（杭州）网络科技有限公司</p>
-            <ul>
-              <li data-zh="开发 4D CTA 刚性、仿射及非刚性配准，空间误差小于 1 个体素，并构建动态血管模型。" data-en="Developed rigid, affine, and non-rigid 4D CTA registration with spatial error below one voxel and built dynamic vascular models.">开发 4D CTA 刚性、仿射及非刚性配准，空间误差小于 1 个体素，并构建动态血管模型。</li>
-              <li data-zh="设计高速腹主动脉分割流程，15 秒内完成 512 × 512 × 1,200 体数据处理。" data-en="Designed a high-speed abdominal aorta segmentation pipeline processing 512 × 512 × 1,200 volumes in under 15 seconds.">设计高速腹主动脉分割流程，15 秒内完成 512 × 512 × 1,200 体数据处理。</li>
-              <li data-zh="训练肺动脉、颅内动脉、颈动脉、心脏及瓣膜 nnU-Net v2 模型，Dice 稳定高于 0.85。" data-en="Trained nnU-Net v2 models for pulmonary, intracranial, carotid, cardiac, and valvular structures with Dice consistently above 0.85.">训练肺动脉、颅内动脉、颈动脉、心脏及瓣膜 nnU-Net v2 模型，Dice 稳定高于 0.85。</li>
-            </ul>
-          </div>
+        <article class="role">
+          <div class="row"><h3 data-en="Medical Imaging Algorithm Engineer">医学图像算法工程师</h3><span class="period" data-en="Mar 2021 – Nov 2022">2021.03 – 2022.11</span></div>
+          <p data-en="Combined rigid, affine and deformable registration to align 4D CTA phases with subvoxel error and cut runtime by 50%. Built dynamic vascular models to study wall motion and elasticity.">结合刚性、仿射和非刚性配准对齐多时相 CTA，配准误差小于 1 个体素，计算耗时缩短 50%。构建动态血管模型，分析心动周期内的血管壁形变与弹性。</p>
+        </article>
+        <p class="skills"><b data-en="Methods and tools">算法与工具</b> Python, C++, MATLAB, R, 3D Slicer, nnU-Net v2, <span data-en="mesh processing and NURBS modeling">网格处理与 NURBS 曲面建模</span></p>
+      </div>
+    </section>
+    <section id="education" class="wrap section cv-block">
+      <h2 data-en="Education &amp; research">教育与科研</h2>
+      <div>
+        <article class="role">
+          <div class="row"><h3 data-en="National University of Singapore">新加坡国立大学</h3><span class="period" data-en="Sep 2019 – Dec 2020">2019.09 – 2020.12</span></div>
+          <p class="meta" data-en="Doctoral studies in Biomedical Engineering (no degree awarded)">生物医学工程博士阶段学习（未获学位）</p>
+          <p data-en="Developed a diffusion MRI processing and quality control pipeline with Prof. Anqi Qiu. Analyzed GUSTO (~400 participants) and ABCD (>10,000 participants, ~70 TB).">在仇安琪教授指导下开发弥散 MRI 图像处理与质控流程，处理 GUSTO 约 400 名受试者、ABCD 超过 10,000 名受试者的影像数据，后者约 70 TB。</p>
+        </article>
+        <article class="role">
+          <div class="row"><h3 data-en="Harvard Medical School">哈佛医学院</h3><span class="period" data-en="Jul – Sep 2018">2018.07 – 2018.09</span></div>
+          <p class="meta" data-en="Visiting research student, Laboratory of Mathematics in Imaging">数学成像实验室访问研究学生</p>
+          <p data-en="Built a white matter atlas with Lauren J. O’Donnell’s group. Refined tract classification using streamline length, orientation, distance and FreeSurfer labels.">在 Lauren J. O’Donnell 课题组构建白质纤维束图谱，结合纤维长度、方向、距离和 FreeSurfer 解剖分区优化全脑纤维束分类。</p>
+        </article>
+        <article class="role">
+          <div class="row"><h3 data-en="Tsinghua University">清华大学</h3><span class="period" data-en="Sep 2015 – Jul 2019">2015.09 – 2019.07</span></div>
+          <p class="meta" data-en="B.Eng. in Biomedical Engineering, second degree in Mathematics and Applied Mathematics">生物医学工程学士，数学与应用数学第二学位</p>
+          <p data-en="Applied U-Net to vessel lumen and wall segmentation in clinical MRI with Prof. Huijun Chen. Received Tsinghua’s Academic Excellence Award and a silver medal in the China Mathematical Olympiad.">在生物医学影像研究中心，师从陈慧军教授，使用 U-Net 分割临床 MRI 中的血管管腔与管壁。获清华大学学业优秀奖、中国数学奥林匹克银牌。</p>
         </article>
       </div>
     </section>
-
-    <section id="projects" class="resume-section">
-      <div class="section-title"><h2 data-zh="成果展示" data-en="Selected work">成果展示</h2><p data-zh="部分匿名化医学影像算法结果" data-en="Anonymized medical imaging results">部分匿名化医学影像算法结果</p></div>
-      <div class="projects">
-        <article><img src="assets/heart-registration.gif" alt="心脏 4D CTA 配准" loading="lazy"><div><h3 data-zh="心脏时序影像配准" data-en="Cardiac time-series registration">心脏时序影像配准</h3><p data-zh="刚性、仿射及非刚性配准；空间误差小于 1 个体素。" data-en="Rigid, affine, and non-rigid registration with sub-voxel spatial error.">刚性、仿射及非刚性配准；空间误差小于 1 个体素。</p></div></article>
-        <article><img src="assets/vessel-model.gif" alt="动态血管模型" loading="lazy"><div><h3 data-zh="动态血管模型" data-en="Dynamic vascular model">动态血管模型</h3><p data-zh="支持血管壁弹性、局部形态变化与硬化指标分析。" data-en="Supporting vessel-wall elasticity, morphology, and hardening analysis.">支持血管壁弹性、局部形态变化与硬化指标分析。</p></div></article>
-        <article class="comparison"><div class="pair"><figure><img src="assets/vessel-before.gif" alt="血管配准前" loading="lazy"><figcaption data-zh="配准前" data-en="Before">配准前</figcaption></figure><figure><img src="assets/vessel-after.gif" alt="血管配准后" loading="lazy"><figcaption data-zh="配准后" data-en="After">配准后</figcaption></figure></div><div><h3 data-zh="血管多时相配准" data-en="Multi-phase vessel registration">血管多时相配准</h3><p data-zh="对齐不同时相血管轮廓，为定量测量提供一致坐标系。" data-en="Aligning vessel contours across phases for consistent quantitative measurement.">对齐不同时相血管轮廓，为定量测量提供一致坐标系。</p></div></article>
+    <section id="publications" class="wrap section cv-block">
+      <h2 data-en="Publications &amp; patents">论文与专利</h2>
+      <div class="bibliography">
+        <h3 data-en="Journal articles (5)">学术论文（5 篇）</h3>
+        <ol class="papers" lang="en">
+          <li><a href="https://doi.org/10.1186/s12872-026-06862-x" target="_blank" rel="noopener noreferrer">Joint association of body mass index and periaortic adipose tissue with type B aortic dissection: a multicenter retrospective case–control study</a>
+            <span class="journal">BMC Cardiovascular Disorders, 2026</span>
+            <span class="authors">Wang S, Jia H, Yuan P, Ren L, Wu M, Zhang H, Qian P, <b>Luo H</b>, et al.</span></li>
+          <li><a href="https://doi.org/10.1002/advs.202400653" target="_blank" rel="noopener noreferrer">Regional stiffness and hardening indices: new indicators derived from multidimensional dynamic CTA for aneurysm risk assessment</a>
+            <span class="journal">Advanced Science, 2024</span>
+            <span class="authors">Huang T, Qi X, Cao L, Yang M, <b>Luo H</b>, et al.</span></li>
+          <li><a href="https://doi.org/10.1038/s41598-024-74091-3" target="_blank" rel="noopener noreferrer">A preoperative planning procedure of septal myectomy for hypertrophic obstructive cardiomyopathy using image-based computational fluid dynamics simulations and shape optimization</a>
+            <span class="journal">Scientific Reports, 2024</span>
+            <span class="authors">Ding Z, Liu Q, <b>Luo H</b>, et al.</span></li>
+          <li><a href="https://doi.org/10.1016/j.cmpb.2022.106928" target="_blank" rel="noopener noreferrer">Research on the effect of visceral artery aneurysm’s cardiac morphological variation on hemodynamic situation based on time-resolved CT-scan and computational fluid dynamics</a>
+            <span class="journal">Computer Methods and Programs in Biomedicine, 2022</span>
+            <span class="authors">Gao F, Chen B, Zhou T, <b>Luo H</b>.</span></li>
+          <li><a href="https://doi.org/10.3389/fneur.2020.618109" target="_blank" rel="noopener noreferrer">Brain magnetic resonance imaging characteristics of anti-leucine-rich glioma-inactivated 1 encephalitis and their clinical relevance: a single-center study in China</a>
+            <span class="journal">Frontiers in Neurology, 2021</span>
+            <span class="authors">Shao X, Fan S, <b>Luo H</b>, et al.</span></li>
+        </ol>
+        <h3 id="patents" data-en="Granted Chinese invention patents (17)">中国授权发明专利（17 项）</h3>
+        <details>
+          <summary data-en="First-listed inventor (6)">第一发明人（6 项）</summary>
+          <ul class="grants">
+            <li><a href="https://patents.google.com/patent/CN120953336B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN120953336B">
+              <span data-en="Registration of CT and transesophageal echocardiography">CT图像与经食管超声心动图的配准方法、装置及存储介质</span>
+              <small>CN120953336B<span>2026-02-17</span><span data-en="Inventor 1 of 5">发明人排序 1/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN120318462B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN120318462B">
+              <span data-en="Clustering-based separation of aortic dissection lumens">基于聚类算法的夹层腔体分离方法、装置、设备和介质</span>
+              <small>CN120318462B<span>2025-08-26</span><span data-en="Inventor 1 of 5">发明人排序 1/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118334124B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118334124B">
+              <span data-en="Registration-based localization of aortic cusp nadirs">基于图像配准的主动脉窦底点定位方法、装置及存储介质</span>
+              <small>CN118334124B<span>2024-08-16</span><span data-en="Inventor 1 of 5">发明人排序 1/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118297974B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118297974B">
+              <span data-en="Separation of true and false lumens in vascular dissection">一种血管夹层腔体分离方法及装置、存储介质、设备</span>
+              <small>CN118297974B<span>2024-08-13</span><span data-en="Inventor 1 of 6">发明人排序 1/6</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN116664635B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN116664635B">
+              <span data-en="Multidimensional dynamic modeling">构建目标对象的多维动态模型的方法、计算设备和介质</span>
+              <small>CN116664635B<span>2023-10-24</span><span data-en="Inventor 1 of 3">发明人排序 1/3</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN116703994B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN116703994B">
+              <span data-en="Medical image registration">医学图像配准的方法、计算设备和计算机可读存储介质</span>
+              <small>CN116703994B<span>2023-10-24</span><span data-en="Inventor 1 of 3">发明人排序 1/3</span></small></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary data-en="Other co-inventor roles (11)">共同发明人，非首位（11 项）</summary>
+          <ul class="grants">
+            <li><a href="https://patents.google.com/patent/CN122208351B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN122208351B">
+              <span data-en="Stent fenestration placement">支架开窗位置确定方法和装置</span>
+              <small>CN122208351B<span>2026-08-28</span><span data-en="Inventor 2 of 6">发明人排序 2/6</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN122115531B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN122115531B">
+              <span data-en="Septal thickness measurement">室间隔厚度确定方法、装置、计算机设备以及存储介质</span>
+              <small>CN122115531B<span>2026-07-21</span><span data-en="Inventor 6 of 9">发明人排序 6/9</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN120959893B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN120959893B">
+              <span data-en="CT-guided imaging angles for transesophageal echocardiography">术前CT图像指导术中经食道超声图像角度获取方法及装置</span>
+              <small>CN120959893B<span>2026-02-17</span><span data-en="Inventor 4 of 7">发明人排序 4/7</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118537496B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118537496B">
+              <span data-en="Pulmonary arterial flow analysis">肺动脉血流信息获取方法、装置及电子设备</span>
+              <small>CN118537496B<span>2024-11-12</span><span data-en="Inventor 3 of 6">发明人排序 3/6</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118412149B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118412149B">
+              <span data-en="Obstructive hypertrophic cardiomyopathy">一种肥厚型梗阻性心肌病病理研究方法、装置和设备</span>
+              <small>CN118412149B<span>2024-09-24</span><span data-en="Inventor 3 of 6">发明人排序 3/6</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118334273B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118334273B">
+              <span data-en="Sinotubular junction plane extraction">一种主动脉窦管交界平面自动提取方法、装置及存储介质</span>
+              <small>CN118334273B<span>2024-08-23</span><span data-en="Inventor 2 of 4">发明人排序 2/4</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN118078433B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN118078433B">
+              <span data-en="Myectomy planning">一种心肌切除区域确定系统</span>
+              <small>CN118078433B<span>2024-07-16</span><span data-en="Inventor 3 of 5">发明人排序 3/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN117982225B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN117982225B">
+              <span data-en="LVOT geometry">左心室流出道CSEPT几何参数的测量方法、装置、设备及介质</span>
+              <small>CN117982225B<span>2024-06-14</span><span data-en="Inventor 4 of 7">发明人排序 4/7</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN117064423B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN117064423B">
+              <span data-en="Stent overexpansion">用于确定支架过度扩张率的方法、计算设备和介质</span>
+              <small>CN117064423B<span>2024-06-04</span><span data-en="Inventor 4 of 5">发明人排序 4/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN117115150B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN117115150B">
+              <span data-en="Vessel branch identification">用于确定分支血管的方法、计算设备和介质</span>
+              <small>CN117115150B<span>2024-01-26</span><span data-en="Inventor 2 of 5">发明人排序 2/5</span></small></a></li>
+            <li><a href="https://patents.google.com/patent/CN116898472B/zh" target="_blank" rel="noopener noreferrer" data-patent="CN116898472B">
+              <span data-en="Aortic diameter measurement">用于确定主动脉血管直径的方法、计算设备和介质</span>
+              <small>CN116898472B<span>2023-12-12</span><span data-en="Inventor 5 of 5">发明人排序 5/5</span></small></a></li>
+          </ul>
+        </details>
       </div>
-    </section>
-
-    <section id="education" class="resume-section">
-      <h2 data-zh="教育与科研" data-en="Education & research">教育与科研</h2>
-      <div class="compact-entries">
-        <article><time>2019 — 2020</time><div><h3 data-zh="新加坡国立大学" data-en="National University of Singapore">新加坡国立大学</h3><p data-zh="生物医学工程研究生阶段学习；医学影像数据科学实验室" data-en="Graduate studies in Biomedical Engineering; Laboratory for Medical Image Data Sciences">生物医学工程研究生阶段学习；医学影像数据科学实验室</p></div></article>
-        <article><time>2018</time><div><h3 data-zh="哈佛医学院" data-en="Harvard Medical School">哈佛医学院</h3><p data-zh="Lauren J. O'Donnell 课题组访问研究学生" data-en="Visiting Research Student, Lauren J. O'Donnell Group">Lauren J. O'Donnell 课题组访问研究学生</p></div></article>
-        <article><time>2015 — 2019</time><div><h3 data-zh="清华大学" data-en="Tsinghua University">清华大学</h3><p data-zh="生物医学工程；数学与应用数学第二学位；全国数学奥林匹克竞赛决赛银牌" data-en="Biomedical Engineering; second major in Mathematics; National Mathematics Olympiad silver medalist">生物医学工程；数学与应用数学第二学位；全国数学奥林匹克竞赛决赛银牌</p></div></article>
-      </div>
-    </section>
-
-    <section class="resume-section two-columns">
-      <div><h2 data-zh="精选专利" data-en="Selected patents">精选专利</h2><ol><li data-zh="医学图像配准方法 — 第一发明人，CN116703994A" data-en="Medical image registration method — First Inventor, CN116703994A">医学图像配准方法 — 第一发明人，CN116703994A</li><li data-zh="多维动态模型构建方法 — 第一发明人，CN116664635A" data-en="Multidimensional dynamic model construction — First Inventor, CN116664635A">多维动态模型构建方法 — 第一发明人，CN116664635A</li><li data-zh="主动脉窦底点定位方法 — 第一发明人，CN118334124A" data-en="Aortic sinus base-point localization — First Inventor, CN118334124A">主动脉窦底点定位方法 — 第一发明人，CN118334124A</li><li data-zh="血管夹层腔分离方法 — 第一发明人，CN118297974A" data-en="Vascular dissection cavity separation — First Inventor, CN118297974A">血管夹层腔分离方法 — 第一发明人，CN118297974A</li></ol></div>
-      <div><h2 data-zh="精选论文" data-en="Selected publications">精选论文</h2><ol><li>Regional Stiffness and Hardening Indices. <i>Advanced Science</i>.</li><li>A preoperative planning procedure of septal myectomy. <i>Scientific Reports</i>, 2024.</li><li>Visceral artery aneurysm morphological variation and hemodynamics. <i>CMPB</i>, 2022.</li><li>Brain MRI characteristics of anti-LGI1 encephalitis. <i>Frontiers in Neurology</i>, 2021.</li></ol></div>
     </section>
   </main>
-
-  <footer><div><strong data-zh="罗欢" data-en="Huan Luo">罗欢</strong><span data-zh="医学图像算法负责人" data-en="Medical Imaging Algorithm Lead">医学图像算法负责人</span></div><a href="mailto:huanluo15@gmail.com">huanluo15@gmail.com</a></footer>
-  <script src="script.js"></script>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Huan Luo</span>
+      <a href="mailto:huanluo15@gmail.com">huanluo15@gmail.com</a>
+      <a href="#top" data-en="Back to top">返回顶部</a>
+    </div>
+  </footer>
 </body>
 </html>

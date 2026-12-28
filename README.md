@@ -1,15 +1,12 @@
-# Huan Luo — Portfolio
+# Huan Luo | Medical Imaging Algorithms
 
-A bilingual, responsive personal portfolio for Huan Luo, Medical Imaging Algorithm Lead.
+[中文主页](https://luoh15.github.io/huan-luo-portfolio/) · [English](https://luoh15.github.io/huan-luo-portfolio/?lang=en)
 
-## Preview locally
+Personal résumé and selected work on 4D CTA–DSA fusion, cardiovascular imaging and surgical planning. GitHub Pages publishes the repository root from `main`. No framework or build step is required.
 
-```bash
-python3 -m http.server 4173
-```
+- `index.html` contains the Chinese page, English translations and links to the publications and granted patents.
+- `script.js` controls language selection, mobile navigation and the synchronized comparison player.
+- `assets/fusion/` contains matched simulation views at 15 fps and their WebP posters. Pairing by procedure progress is for offline research visualization only. It is not real-time navigation.
+- `assets/resume/` contains the downloadable Chinese and English CVs.
 
-Then open `http://localhost:4173`.
-
-## GitHub Pages
-
-Push this repository to GitHub, then open **Settings > Pages** and choose **Deploy from a branch**. Select the `main` branch and `/ (root)` folder. The site will be available at `https://<username>.github.io/<repository>/`.
+For a local preview, run `python3 -m http.server 4173 --bind 127.0.0.1` from a clean checkout and visit `http://127.0.0.1:4173/`. Only stage public site files. Keep original project materials and clinical records outside the published repository.
