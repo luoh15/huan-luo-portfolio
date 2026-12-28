@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>罗欢 Huan Luo｜医学影像算法负责人</title>
-  <meta name="description" content="罗欢的个人简历与研究成果。重点介绍术前 4D CTA 与术中 DSA 动态融合、TAVI 规划、主动脉夹层分割及血管建模。">
+  <meta name="description" content="罗欢，医学影像算法负责人。专注于心血管影像分析、术前规划与研发管理。工作经历、代表项目、学术论文、授权专利及中英文简历。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://luoh15.github.io/huan-luo-portfolio/">
+  <link rel="alternate" hreflang="zh-CN" href="https://luoh15.github.io/huan-luo-portfolio/">
+  <link rel="alternate" hreflang="en" href="https://luoh15.github.io/huan-luo-portfolio/?lang=en">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="罗欢 Huan Luo | Medical Imaging Algorithm Lead">
-  <meta property="og:description" content="4D CTA–DSA 动态融合、心血管影像分析与术前规划。">
+  <meta property="og:description" content="心血管影像分析、术前规划与研发管理。工作经历、代表项目、论文与专利。">
   <meta property="og:url" content="https://luoh15.github.io/huan-luo-portfolio/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261228">
-  <script src="script.js?v=20261228" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228-2">
+  <script src="script.js?v=20261228-2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#profile" data-en="Skip to profile">跳到个人简介</a>
@@ -21,8 +23,8 @@
     <div class="wrap nav-row">
       <a class="brand" href="#top" aria-label="罗欢 Huan Luo"><img src="assets/mark.svg" width="35" height="35" alt="">Huan Luo</a>
       <nav id="main-nav" aria-label="页面导航" data-label-en="Main navigation">
-        <a href="#projects" data-en="Projects">代表项目</a>
         <a href="#experience" data-en="Experience">工作经历</a>
+        <a href="#projects" data-en="Projects">代表项目</a>
         <a href="#education" data-en="Education">教育与科研</a>
         <a href="#publications" data-en="Publications &amp; patents">论文与专利</a>
       </nav>
@@ -39,11 +41,13 @@
     </div>
   </header>
   <main>
-    <div id="profile" class="hero wrap">
-      <section class="intro" aria-labelledby="name">
+    <section id="profile" class="hero wrap" aria-labelledby="name">
+      <div class="intro">
         <h1 id="name"><span data-en="Huan Luo">罗欢</span> <em data-en="罗欢">Huan Luo</em></h1>
         <p class="position" data-en="Medical Imaging Algorithm Lead">医学影像算法负责人</p>
-        <p class="bio" data-en="I lead a team of seven at Boea Wisdom, developing algorithms for five imaging products. I designed and implemented the core algorithms for 4D CTA–DSA fusion.">我在柏意慧心带领 7 人团队，为 5 款医学影像产品开发算法。我主导了 CTA 与 DSA 动态融合方案设计，并亲自实现核心算法。</p>
+        <p class="bio" data-en="I lead a team of seven at Boea Wisdom, developing and deploying algorithms for five medical imaging products. My work spans cardiovascular image segmentation, registration, 3D modeling and preoperative planning.">我在柏意慧心带领 7 人团队，负责 5 款医学影像产品的算法研发与交付。我的工作涵盖心血管影像分割、配准、三维建模与术前规划。</p>
+      </div>
+      <div class="reach">
         <address class="contact">
           <a href="mailto:huanluo15@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>huanluo15@gmail.com</a>
           <a href="tel:+8613706603516"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2Z"/></svg>+86 137 0660 3516</a>
@@ -58,98 +62,7 @@
             <span data-en="English CV">英文简历</span><small>PDF</small>
           </a>
         </div>
-      </section>
-      <figure class="demo" id="fusion" aria-labelledby="viewer-title">
-        <figcaption class="demo-top">
-          <strong id="viewer-title" data-en="4D CTA–DSA fusion">4D CTA 与 DSA 动态融合</strong>
-          <span class="study" data-en="Research prototype">离线研究原型</span>
-        </figcaption>
-        <div class="viewer" id="viewer">
-          <div class="media">
-            <video id="fusion-video" preload="none" muted loop playsinline width="1120" height="560" controls
-              poster="assets/fusion/stent-wide.webp" src="assets/fusion/stent-wide.mp4"
-              aria-label="支架收缩态与动态释放仿真对照" aria-describedby="fusion-note"></video>
-            <div class="comparison" aria-hidden="true">
-              <span id="left-caption">收缩态支架</span><span id="right-caption">支架释放仿真</span>
-            </div>
-            <p class="play-error" role="status" hidden><a id="fallback" href="assets/fusion/stent-wide.mp4" data-en="Open video">直接打开视频</a></p>
-          </div>
-          <div class="playbar" hidden>
-            <button type="button" id="play" aria-label="播放">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 4 20 12 6 20Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-            </button>
-            <input id="scrub" type="range" min="1" max="82" value="54" step="1" aria-label="当前帧" data-label-en="Current frame">
-            <span id="frame-count">54 / 82</span>
-            <button type="button" id="speed" aria-label="切换播放速度" data-label-en="Change playback speed">1×</button>
-            <button type="button" id="expand" aria-label="放大对照" aria-expanded="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" class="expand-icon"/><path d="M3 3l18 18M3 21 21 3" class="close-icon"/></svg>
-            </button>
-          </div>
-          <div class="select-row" hidden>
-            <div class="switch" role="group" aria-label="仿真过程" data-label-en="Simulation">
-              <button type="button" data-phase="stent" aria-pressed="true" data-en="Deployment">支架释放</button>
-              <button type="button" data-phase="balloon" aria-pressed="false" data-en="Post-dilation">球囊后扩张</button>
-            </div>
-            <div class="switch" role="group" aria-label="造影视角" data-label-en="DSA view">
-              <button type="button" data-view="wide" aria-pressed="true" data-en="View A">视角 A</button>
-              <button type="button" data-view="detail" aria-pressed="false" data-en="View B">视角 B</button>
-            </div>
-          </div>
-          <p class="note" id="fusion-note" data-en="The blue mesh shows the simulated stent. Frames are paired by progress, not synchronized in real time. Alignment is preliminary.">蓝色网格为仿真支架。仿真与造影按进度配对，非实时同步，配准效果仍待验证。</p>
-        </div>
-      </figure>
-    </div>
-    <dialog id="enlarged" aria-label="放大影像对照" data-label-en="Enlarged comparison"></dialog>
-    <section class="focus" id="projects" aria-labelledby="fusion-heading">
-      <div class="wrap">
-        <div class="eyebrow" data-en="Featured project">重点项目</div>
-        <h2 id="fusion-heading" data-en="Fusing preoperative 4D CTA with intraoperative DSA">术前 4D CTA 与术中 DSA 动态融合</h2>
-        <div class="research-layout">
-          <div>
-            <p data-en="The goal was to show a moving 3D aortic model on 2D angiography. I developed the 2D/3D registration and cardiac phase synchronization algorithms. With Changhai Hospital, I tested alignment using bony landmarks and refined device localization based on clinical feedback.">如何让术前三维主动脉模型跟上术中二维造影里的心脏运动？我开发了 2D/3D 配准与心动相位同步算法，并与长海医院合作，用骨性标记验证配准效果，根据临床反馈改进介入器械定位。</p>
-            <p data-en="Using 14 CTA phases, I reconstructed a continuously moving 3D aorta and estimated its pose from DICOM projection geometry. Without a synchronized ECG, I used optical flow to track the aortic root in DSA and select the corresponding cardiac phase for each frame.">我用 14 个 CTA 时相重建连续运动的三维主动脉模型，根据 DICOM 投照几何估计六自由度位姿。在没有同步心电信号的情况下，利用光流跟踪 DSA 中主动脉根部的运动，估计每一帧对应的心动相位。</p>
-            <a class="text-link" href="#fusion" data-en="View the simulation comparison">查看动态融合对照</a>
-          </div>
-          <div class="findings">
-            <div>
-              <h3 data-en="Aortic root trajectory RMSE">主动脉根部运动轨迹均方根误差</h3>
-              <p class="metric"><span>6.46</span><i data-en="to">降至</i>2.20 <small data-en="px">像素</small></p>
-              <p data-en="Six DSA sequences, 317 frames in total. This comparison uses a single sequence before and after phase correction.">共完成 6 段 DSA、317 帧的融合。此处比较其中一段序列在心动相位优化前后的结果。</p>
-            </div>
-            <div>
-              <h3 data-en="Median 2D projection residual at the stent tip">支架末端二维投影残差中位数</h3>
-              <p class="metric"><span>2.23</span><i data-en="to">降至</i>0.57 <small data-en="px">像素</small></p>
-              <p data-en="A separate experiment used 20 held-out frames from one acquisition. The result measures local 2D alignment, not clinical navigation accuracy.">另一组实验在同一序列中留出 20 帧复核局部校正效果。该指标仅反映二维投影贴合程度，不代表临床导航精度。</p>
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
-    <section class="wrap section" aria-labelledby="other-heading">
-      <h2 id="other-heading" data-en="Other projects">其他代表项目</h2>
-      <div class="project-list">
-        <article>
-          <h3 data-en="TAVI planning">经导管主动脉瓣植入术前规划</h3>
-          <p class="meta">DetecMicro / MediFit</p>
-          <p data-en="Detected aortic cusp nadirs in all 206 test cases with a mean error of 1.79 mm on 162 annotated cases. Reduced average inference time from 2.34 s to 1.33 s and released the C++ version after regression testing on 267 cases.">206 例测试均成功定位窦底点，162 例标注数据的平均定位误差为 1.79 mm。平均预测耗时从 2.34 秒降至 1.33 秒，完成 267 例回归测试后发布 C++ 版本。</p>
-          <p data-en="Developed leaflet length and coronary ostium measurements that met product acceptance criteria. Current work covers deployed stent meshes and graft modeling.">瓣叶长度测量和冠脉开口定位达到产品验收标准。目前正在开发支架释放后的表面网格生成与覆膜建模功能。</p>
-        </article>
-        <article>
-          <h3 data-en="Aortic dissection and vascular modeling">主动脉夹层分割与血管建模</h3>
-          <p class="meta" data-en="CTA segmentation and centerlines">CTA 分割与中心线提取</p>
-          <p data-en="Achieved Dice scores of 0.933 for the true lumen and 0.935 for the false lumen. Reworked centerline extraction across six anatomical regions and reduced skeletonization time from 10 to 4 seconds.">主动脉夹层真腔与假腔的分割 Dice 分别为 0.933 和 0.935。重构 6 个解剖部位的中心线提取流程，骨架化耗时从 10 秒降至 4 秒。</p>
-          <p data-en="For low-contrast CTA, a multi-seed method reduced abdominal aorta extraction time from 20 to 3 seconds and memory use from 2,113 to 360 MB.">针对低对比度 CTA，使用多种子点法将腹主动脉提取耗时从 20 秒降至 3 秒，内存占用从 2,113 MB 降至 360 MB。</p>
-        </article>
-      </div>
-      <details id="gallery">
-        <summary data-en="4D CTA registration and 3D models">4D CTA 配准前后对照与三维模型</summary>
-        <div class="gallery">
-          <figure><img width="640" height="405" loading="lazy" src="assets/vessel-before.gif" alt="配准前的血管横截面" data-alt-en="Vessel cross-section before registration"><figcaption data-en="Before registration">血管配准前</figcaption></figure>
-          <figure><img width="640" height="387" loading="lazy" src="assets/vessel-after.gif" alt="配准后的血管横截面" data-alt-en="Vessel cross-section after registration"><figcaption data-en="After registration">血管配准后</figcaption></figure>
-          <figure><img width="640" height="360" loading="lazy" src="assets/vessel-model.gif" alt="三维血管模型" data-alt-en="3D vessel model"><figcaption data-en="Vessel model">血管模型</figcaption></figure>
-          <figure><img width="640" height="360" loading="lazy" src="assets/heart-registration.gif" alt="心脏配准动态模型" data-alt-en="Cardiac motion model"><figcaption data-en="Cardiac registration">心脏配准</figcaption></figure>
-        </div>
-      </details>
     </section>
     <section id="experience" class="wrap section cv-block">
       <h2 data-en="Experience">工作经历</h2>
@@ -171,6 +84,82 @@
         <p class="skills"><b data-en="Methods and tools">算法与工具</b> Python, C++, MATLAB, R, 3D Slicer, nnU-Net v2, <span data-en="mesh processing and NURBS modeling">网格处理与 NURBS 曲面建模</span></p>
       </div>
     </section>
+    <section id="projects" class="wrap section cv-block" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" data-en="Selected projects">代表项目</h2>
+      <div class="project-list">
+        <article class="role">
+          <h3 data-en="TAVI planning">经导管主动脉瓣植入术（TAVI）术前规划</h3>
+          <p class="meta">DetecMicro / MediFit</p>
+          <p data-en="Detected aortic cusp nadirs in all 206 test cases with a mean error of 1.79 mm on 162 annotated cases. Reduced average inference time from 2.34 s to 1.33 s and released the C++ version after regression testing on 267 cases.">206 例测试均成功定位窦底点，162 例标注数据的平均定位误差为 1.79 mm。平均预测耗时从 2.34 秒降至 1.33 秒，完成 267 例回归测试后发布 C++ 版本。</p>
+          <p data-en="Developed leaflet length and coronary ostium measurements that met product acceptance criteria. Current work covers deployed stent meshes and graft modeling.">瓣叶长度测量和冠脉开口定位达到产品验收标准。目前正在开发支架释放后的表面网格生成与覆膜建模功能。</p>
+        </article>
+        <article id="fusion" class="role">
+          <h3 data-en="Dynamic fusion of preoperative 4D CTA and intraoperative DSA">术前 4D CTA 与术中 DSA 动态融合</h3>
+          <p class="meta" data-en="Offline research prototype">离线研究原型</p>
+          <p data-en="I led the technical design and implemented the core 2D/3D registration and cardiac phase synchronization algorithms. Using 14 CTA phases, I reconstructed a moving 3D aorta and tracked the aortic root in DSA with optical flow to estimate cardiac phase without a synchronized ECG.">我主导技术方案设计，亲自实现 2D/3D 配准与心动相位同步算法。用 14 个 CTA 时相重建动态主动脉模型，在没有同步心电信号时，通过光流跟踪 DSA 中主动脉根部的运动来估计心动相位。</p>
+          <p data-en="I generated overlays for 317 frames across six DSA sequences. In one sequence, phase correction reduced the root mean square error of the aortic root trajectory from 6.46 to 2.20 pixels.">完成 6 段 DSA 共 317 帧的融合。在其中一段序列上，心动相位校正使主动脉根部运动轨迹的均方根误差从 6.46 降至 2.20 像素。</p>
+          <details id="simulation">
+            <summary data-en="Stent deployment and balloon post-dilation: video and results">支架释放与球囊后扩张：视频对照与实验结果</summary>
+            <p data-en="I evaluated alignment with Changhai Hospital using bony landmarks. In a separate experiment on 20 held-out frames from a single acquisition, local correction reduced the median 2D stent-tip projection residual from 2.23 to 0.57 pixels. This measures local alignment, not clinical navigation accuracy.">我与长海医院合作，利用骨性标记验证配准效果。另一组实验在同一序列中留出 20 帧复核，局部校正使支架末端二维投影残差中位数从 2.23 降至 0.57 像素。该指标反映局部投影贴合程度，不代表临床导航精度。</p>
+            <figure class="demo" id="fusion-demo" aria-labelledby="viewer-title">
+              <figcaption class="demo-top">
+                <strong id="viewer-title" data-en="Simulation overlaid on DSA">仿真与造影叠加对照</strong>
+                <span class="study" data-en="Research prototype">离线研究原型</span>
+              </figcaption>
+              <div class="viewer" id="viewer">
+                <div class="media">
+                  <video id="fusion-video" preload="none" muted loop playsinline width="1120" height="560" controls
+                    poster="assets/fusion/stent-wide.webp" src="assets/fusion/stent-wide.mp4"
+                    aria-label="支架收缩态与动态释放仿真对照" aria-describedby="fusion-note"></video>
+                  <div class="comparison" aria-hidden="true">
+                    <span id="left-caption">收缩态支架</span><span id="right-caption">支架释放仿真</span>
+                  </div>
+                  <p class="play-error" role="status" hidden><a id="fallback" href="assets/fusion/stent-wide.mp4" data-en="Open video">直接打开视频</a></p>
+                </div>
+                <div class="playbar" hidden>
+                  <button type="button" id="play" aria-label="播放">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 4 20 12 6 20Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                  </button>
+                  <input id="scrub" type="range" min="1" max="82" value="54" step="1" aria-label="当前帧" data-label-en="Current frame">
+                  <span id="frame-count">54 / 82</span>
+                  <button type="button" id="speed" aria-label="切换播放速度" data-label-en="Change playback speed">1×</button>
+                  <button type="button" id="expand" aria-label="放大对照" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" class="expand-icon"/><path d="M3 3l18 18M3 21 21 3" class="close-icon"/></svg>
+                  </button>
+                </div>
+                <div class="select-row" hidden>
+                  <div class="switch" role="group" aria-label="仿真过程" data-label-en="Simulation">
+                    <button type="button" data-phase="stent" aria-pressed="true" data-en="Deployment">支架释放</button>
+                    <button type="button" data-phase="balloon" aria-pressed="false" data-en="Post-dilation">球囊后扩张</button>
+                  </div>
+                  <div class="switch" role="group" aria-label="造影视角" data-label-en="DSA view">
+                    <button type="button" data-view="wide" aria-pressed="true" data-en="View A">视角 A</button>
+                    <button type="button" data-view="detail" aria-pressed="false" data-en="View B">视角 B</button>
+                  </div>
+                </div>
+                <p class="note" id="fusion-note" data-en="The blue mesh shows the simulated stent. Frames are paired by progress, not synchronized in real time. Alignment is preliminary.">蓝色网格为仿真支架。仿真与造影按进度配对，非实时同步，配准效果仍待验证。</p>
+              </div>
+            </figure>
+          </details>
+        </article>
+        <article class="role">
+          <h3 data-en="Aortic dissection and vascular modeling">主动脉夹层分割与血管建模</h3>
+          <p class="meta" data-en="CTA segmentation and centerlines">CTA 分割与中心线提取</p>
+          <p data-en="Achieved Dice scores of 0.933 for the true lumen and 0.935 for the false lumen. Reworked centerline extraction across six anatomical regions and reduced skeletonization time from 10 to 4 seconds.">主动脉夹层真腔与假腔的分割 Dice 分别为 0.933 和 0.935。重构 6 个解剖部位的中心线提取流程，骨架化耗时从 10 秒降至 4 秒。</p>
+          <p data-en="For low-contrast CTA, a multi-seed method reduced abdominal aorta extraction time from 20 to 3 seconds and memory use from 2,113 to 360 MB.">针对低对比度 CTA，使用多种子点法将腹主动脉提取耗时从 20 秒降至 3 秒，内存占用从 2,113 MB 降至 360 MB。</p>
+          <details id="gallery">
+            <summary data-en="4D CTA registration and 3D models">4D CTA 配准前后对照与三维模型</summary>
+            <div class="gallery">
+              <figure><img width="640" height="405" loading="lazy" src="assets/vessel-before.gif" alt="配准前的血管横截面" data-alt-en="Vessel cross-section before registration"><figcaption data-en="Before registration">血管配准前</figcaption></figure>
+              <figure><img width="640" height="387" loading="lazy" src="assets/vessel-after.gif" alt="配准后的血管横截面" data-alt-en="Vessel cross-section after registration"><figcaption data-en="After registration">血管配准后</figcaption></figure>
+              <figure><img width="640" height="360" loading="lazy" src="assets/vessel-model.gif" alt="三维血管模型" data-alt-en="3D vessel model"><figcaption data-en="Vessel model">血管模型</figcaption></figure>
+              <figure><img width="640" height="360" loading="lazy" src="assets/heart-registration.gif" alt="心脏配准动态模型" data-alt-en="Cardiac motion model"><figcaption data-en="Cardiac registration">心脏配准</figcaption></figure>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <dialog id="enlarged" aria-label="放大影像对照" data-label-en="Enlarged comparison"></dialog>
     <section id="education" class="wrap section cv-block">
       <h2 data-en="Education &amp; research">教育与科研</h2>
       <div>

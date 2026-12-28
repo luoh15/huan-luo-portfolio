@@ -2,7 +2,7 @@
 
 [中文主页](https://luoh15.github.io/huan-luo-portfolio/) · [English](https://luoh15.github.io/huan-luo-portfolio/?lang=en)
 
-Personal résumé and selected work on 4D CTA–DSA fusion, cardiovascular imaging and surgical planning. GitHub Pages publishes the repository root from `main`. No framework or build step is required.
+Personal résumé and selected projects in cardiovascular imaging, preoperative planning and vascular modeling. GitHub Pages publishes the repository root from `main`. No framework or build step is required.
 
 - `index.html` contains the Chinese page, English translations and links to the publications and granted patents.
 - `script.js` controls language selection, mobile navigation and the synchronized comparison player.

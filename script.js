@@ -5,6 +5,7 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const nav = $('#main-nav');
 const menu = $('.menu-toggle');
 const viewer = $('#viewer');
+const simulationDetails = $('#simulation');
 const dialog = $('#enlarged');
 const video = $('#fusion-video');
 const play = $('#play');
@@ -153,10 +154,21 @@ expand.addEventListener('click', () => {
   expand.focus({ preventScroll: true });
 });
 dialog.addEventListener('close', () => {
-  movePlayer($('#fusion'));
+  movePlayer($('#fusion-demo'));
   refreshControls();
   expand.focus({ preventScroll: true });
 });
+simulationDetails.addEventListener('toggle', () => {
+  if (!simulationDetails.open) video.pause();
+});
+// Preserve shared direct links to the comparison after moving it into the project.
+function openComparisonLink() {
+  if (location.hash === '#fusion' || location.hash === '#fusion-demo') {
+    simulationDetails.open = true;
+  }
+}
+window.addEventListener('hashchange', openComparisonLink);
+openComparisonLink();
 dialog.addEventListener('click', e => {
   if (e.target === dialog) dialog.close();
 });
