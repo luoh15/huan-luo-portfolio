@@ -5,7 +5,7 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const nav = $('#main-nav');
 const menu = $('.menu-toggle');
 const viewer = $('#viewer');
-const simulationDetails = $('#simulation');
+
 const dialog = $('#enlarged');
 const video = $('#fusion-video');
 const play = $('#play');
@@ -146,6 +146,7 @@ function movePlayer(destination) {
   else destination.append(viewer);
   if (playing && video.paused) start();
 }
+let galleryOrigin = null;
 expand.addEventListener('click', () => {
   if (dialog.open) return dialog.close();
   movePlayer(dialog);
@@ -154,26 +155,122 @@ expand.addEventListener('click', () => {
   expand.focus({ preventScroll: true });
 });
 dialog.addEventListener('close', () => {
+  if (galleryOrigin) video.pause();
   movePlayer($('#fusion-demo'));
   refreshControls();
-  expand.focus({ preventScroll: true });
+  (galleryOrigin || expand).focus({ preventScroll: true });
+  galleryOrigin = null;
+  updateModels();
 });
-simulationDetails.addEventListener('toggle', () => {
-  if (!simulationDetails.open) video.pause();
-});
-// Preserve shared direct links to the comparison after moving it into the project.
-function openComparisonLink() {
-  if (location.hash === '#fusion' || location.hash === '#fusion-demo') {
-    simulationDetails.open = true;
+// Keep the registration comparisons together and stop decoding off screen.
+const models = $$('.gallery video');
+const motion = $('#motion');
+let animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visible = false;
+function motionLabel() {
+  motion.textContent = animate ? pick('暂停动画', 'Pause animations') : pick('播放动画', 'Play animations');
+}
+async function updateModels() {
+  motionLabel();
+  if (!visible || !animate || dialog.open || lightbox.open || document.hidden) {
+    models.forEach(model => model.pause());
+    return;
+  }
+  try {
+    const time = models[0].currentTime;
+    await Promise.all(models.map(model => {
+      if (Math.abs(time - model.currentTime) > .06) model.currentTime = time;
+      return model.play();
+    }));
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    animate = false;
+    models.forEach(model => model.pause());
+    motion.hidden = true;
   }
 }
-window.addEventListener('hashchange', openComparisonLink);
-openComparisonLink();
+const lightbox = $('#model-dialog');
+const largeModel = $('#model-dialog video');
+const closeModel = $('#model-dialog .gallery-bar button');
+const modelPlay = $('#model-play');
+const modelTime = $('#model-time');
+largeModel.controls = false;
+$('.model-tools').hidden = false;
+function toggleModel() {
+  if (largeModel.paused) largeModel.play().catch(() => {});
+  else largeModel.pause();
+}
+function refreshModel() {
+  modelPlay.textContent = largeModel.paused ? pick('播放', 'Play') : pick('暂停', 'Pause');
+  const frame = Math.min(18, Math.floor(largeModel.currentTime * 6) + 1);
+  modelTime.value = frame;
+  $('#model-frame').textContent = frame + ' / 18';
+}
+modelPlay.addEventListener('click', toggleModel);
+largeModel.addEventListener('click', toggleModel);
+for (const event of ['play','pause','timeupdate','seeked']) largeModel.addEventListener(event, refreshModel);
+modelTime.addEventListener('input', () => {
+  largeModel.pause();
+  largeModel.currentTime = (Number(modelTime.value) - .5) / 6;
+  refreshModel();
+});
+$('#model-full').hidden = !(largeModel.requestFullscreen || largeModel.webkitEnterFullscreen);
+$('#model-full').addEventListener('click', () => {
+  if (largeModel.requestFullscreen) largeModel.requestFullscreen().catch(() => {});
+  else largeModel.webkitEnterFullscreen();
+});
+largeModel.addEventListener('fullscreenchange', () => {
+  largeModel.controls = document.fullscreenElement === largeModel;
+});
+closeModel.addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener('close', () => {
+  largeModel.pause();
+  updateModels();
+});
+$('#model-dialog a').addEventListener('click', () => lightbox.close());
+$$('[data-study]').forEach(card => card.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const study = card.dataset.study;
+  if (study === 'stent' || study === 'balloon') {
+    galleryOrigin = card;
+    changeClip(study, 'wide');
+    expand.click();
+    start();
+  } else {
+    const pair = study === 'registration';
+    $('.pair-labels').hidden = !pair;
+    const title = pair ? pick('4D CTA 血管配准对照', '4D CTA registration comparison') : card.querySelector('h3').textContent;
+    $('#model-title').textContent = title;
+    $('#model-dialog a').href = study === 'vessel-model' ? '#aorta' : '#registration';
+    largeModel.setAttribute('aria-label', title);
+    largeModel.src = card.href;
+    lightbox.showModal();
+    largeModel.play().catch(() => { /* Native video controls allow manual playback. */ });
+  }
+  updateModels();
+}));
+motion.hidden = false;
+motion.addEventListener('click', () => {
+  animate = !animate;
+  updateModels();
+});
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  updateModels();
+}).observe($('.gallery'));
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting && !dialog.open) video.pause();
+}).observe($('#fusion-demo'));
 dialog.addEventListener('click', e => {
   if (e.target === dialog) dialog.close();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) video.pause();
+  if (document.hidden) { video.pause(); largeModel.pause(); }
+  updateModels();
 });
 video.controls = false;
 $('.playbar').hidden = false;
@@ -207,29 +304,32 @@ function activeSection() {
 }
 window.addEventListener('scroll', activeSection, { passive: true });
 window.addEventListener('resize', activeSection);
-const translations = $$('[data-en]').map(el => [el, el.textContent]);
-const labels = $$('[data-label-en]').map(el => [el, el.getAttribute('aria-label')]);
-const altTexts = $$('[data-alt-en]').map(el => [el, el.alt]);
+const translations = $$('[data-en]').map(el => [el, el.dataset.zh ?? el.textContent]);
+const labels = $$('[data-label-en]').map(el => [el, el.dataset.labelZh ?? el.getAttribute('aria-label')]);
 function setLanguage(value) {
   language = value === 'en' ? 'en' : 'zh';
   document.documentElement.lang = pick('zh-CN', 'en');
   document.title = pick('罗欢 Huan Luo｜医学影像算法负责人', 'Huan Luo | Medical Imaging Algorithm Lead');
   translations.forEach(([el, zh]) => { el.textContent = pick(zh, el.dataset.en) });
   labels.forEach(([el, zh]) => el.setAttribute('aria-label', pick(zh, el.dataset.labelEn)));
-  altTexts.forEach(([el, zh]) => { el.alt = pick(zh, el.dataset.altEn) });
   $$('[data-patent]').forEach(el => {
     el.href = 'https://patents.google.com/patent/' + el.dataset.patent + '/' + language;
   });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === language));
   refreshControls();
   renderFrame(Number(scrub.value));
+  motionLabel();
   activeSection();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
   setLanguage(b.dataset.lang);
   const url = new URL(location.href);
-  if (language === 'en') url.searchParams.set('lang', 'en');
-  else url.searchParams.delete('lang');
+  if (url.protocol === 'file:') {
+    url.searchParams.set('lang', language);
+  } else {
+    url.pathname = new URL(pick('./', 'en.html'), url).pathname;
+    url.searchParams.delete('lang');
+  }
   history.replaceState(null, '', url);
 }));
-setLanguage(new URLSearchParams(location.search).get('lang'));
+setLanguage(new URLSearchParams(location.search).get('lang') || document.documentElement.lang);
