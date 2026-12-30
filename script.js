@@ -37,14 +37,14 @@ const label = (el, text) => {
 };
 function refreshControls() {
   const release = phase === 'stent';
-  const initial = release ? pick('收缩态支架', 'Crimped stent') : pick('已展开初始态', 'Deployed stent');
+  const initial = release ? pick('支架释放前', 'Before deployment') : pick('球囊扩张前', 'Before dilation');
   const simulation = release ? pick('支架释放仿真', 'Deployment') : pick('球囊后扩张仿真', 'Post-dilation');
   $('#left-caption').textContent = initial;
   $('#right-caption').textContent = simulation;
   video.setAttribute('aria-label', initial + pick('与', ' vs. ') + simulation);
   play.classList.toggle('playing', !video.paused);
   label(play, video.paused ? pick('播放', 'Play') : pick('暂停', 'Pause'));
-  label(expand, dialog.open ? pick('退出放大', 'Close comparison') : pick('放大对照', 'Enlarge comparison'));
+  label(expand, dialog.open ? pick('关闭大图', 'Close enlarged view') : pick('放大查看', 'Enlarge comparison'));
   expand.setAttribute('aria-expanded', String(dialog.open));
   label(speed, pick('切换播放速度，当前 ', 'Change speed, currently ') + rate + '×');
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
@@ -168,7 +168,7 @@ const motion = $('#motion');
 let animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let visible = false;
 function motionLabel() {
-  motion.textContent = animate ? pick('暂停动画', 'Pause animations') : pick('播放动画', 'Play animations');
+  motion.textContent = animate ? pick('暂停预览', 'Pause previews') : pick('播放预览', 'Play previews');
 }
 async function updateModels() {
   motionLabel();
@@ -194,6 +194,12 @@ const largeModel = $('#model-dialog video');
 const closeModel = $('#model-dialog .gallery-bar button');
 const modelPlay = $('#model-play');
 const modelTime = $('#model-time');
+const modelProject = $('#model-project');
+const modelFallback = $('#model-fallback');
+const segCards = $$('.seg-demo');
+const segNav = $('#seg-nav');
+let segIndex = -1;
+let modelFps = 6;
 largeModel.controls = false;
 $('.model-tools').hidden = false;
 function toggleModel() {
@@ -202,17 +208,23 @@ function toggleModel() {
 }
 function refreshModel() {
   modelPlay.textContent = largeModel.paused ? pick('播放', 'Play') : pick('暂停', 'Pause');
-  const frame = Math.min(18, Math.floor(largeModel.currentTime * 6) + 1);
+  const total = Number(modelTime.max);
+  const frame = Math.min(total, Math.floor(largeModel.currentTime * modelFps + .0001) + 1);
   modelTime.value = frame;
-  $('#model-frame').textContent = frame + ' / 18';
+  $('#model-frame').textContent = frame + ' / ' + total;
+  modelTime.setAttribute('aria-valuetext', pick('第 ' + frame + ' 帧，共 ' + total + ' 帧', 'Frame ' + frame + ' of ' + total));
 }
 modelPlay.addEventListener('click', toggleModel);
 largeModel.addEventListener('click', toggleModel);
 for (const event of ['play','pause','timeupdate','seeked']) largeModel.addEventListener(event, refreshModel);
 modelTime.addEventListener('input', () => {
   largeModel.pause();
-  largeModel.currentTime = (Number(modelTime.value) - .5) / 6;
+  largeModel.currentTime = (Number(modelTime.value) - .5) / modelFps;
   refreshModel();
+});
+largeModel.addEventListener('loadedmetadata', () => { modelTime.disabled = false });
+largeModel.addEventListener('error', () => {
+  if (lightbox.open && largeModel.error) modelFallback.hidden = false;
 });
 $('#model-full').hidden = !(largeModel.requestFullscreen || largeModel.webkitEnterFullscreen);
 $('#model-full').addEventListener('click', () => {
@@ -228,11 +240,53 @@ lightbox.addEventListener('click', e => {
 });
 lightbox.addEventListener('close', () => {
   largeModel.pause();
+  largeModel.removeAttribute('src');
+  largeModel.removeAttribute('poster');
+  largeModel.load();
   updateModels();
 });
-$('#model-dialog a').addEventListener('click', () => lightbox.close());
+modelProject.addEventListener('click', () => lightbox.close());
+
+// The segmentation clips run at 20 fps. The synchronized CTA and motion loops use 6 fps.
+function showModel(card) {
+  const study = card.dataset.study;
+  const pair = study === 'registration';
+  const segmented = study === 'segmentation';
+  const title = pair ? pick('4D CTA 配准前后对比', '4D CTA before and after registration') : card.querySelector('h4').textContent;
+  lightbox.classList.toggle('seg-player', segmented);
+  $('.pair-labels').hidden = !pair;
+  $('#model-title').textContent = title;
+  modelProject.href = segmented ? '#segmentation' : study === 'vessel-model' ? '#aorta' : '#registration';
+  segNav.hidden = !segmented;
+  segIndex = segCards.indexOf(card);
+  if (segmented) $('#seg-count').textContent = (segIndex + 1) + ' / ' + segCards.length;
+  modelFps = segmented ? 20 : 6;
+  modelTime.max = segmented ? '300' : '18';
+  modelTime.disabled = true;
+  modelFallback.hidden = true;
+  modelFallback.href = card.href;
+  largeModel.setAttribute('aria-label', title);
+  if (segmented) largeModel.poster = card.querySelector('img').src;
+  else largeModel.removeAttribute('poster');
+  largeModel.src = card.href;
+  refreshModel();
+  if (!lightbox.open) lightbox.showModal();
+  largeModel.play().catch(() => { /* The play button remains available. */ });
+}
+function stepSegmentation(delta) {
+  showModel(segCards[(segIndex + delta + segCards.length) % segCards.length]);
+}
+$('#seg-prev').addEventListener('click', () => stepSegmentation(-1));
+$('#seg-next').addEventListener('click', () => stepSegmentation(1));
+lightbox.addEventListener('keydown', e => {
+  if (segNav.hidden || e.target === modelTime || e.target === largeModel || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    stepSegmentation(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
 $$('[data-study]').forEach(card => card.addEventListener('click', e => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!lightbox.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   const study = card.dataset.study;
   if (study === 'stent' || study === 'balloon') {
@@ -241,15 +295,7 @@ $$('[data-study]').forEach(card => card.addEventListener('click', e => {
     expand.click();
     start();
   } else {
-    const pair = study === 'registration';
-    $('.pair-labels').hidden = !pair;
-    const title = pair ? pick('4D CTA 血管配准对照', '4D CTA registration comparison') : card.querySelector('h3').textContent;
-    $('#model-title').textContent = title;
-    $('#model-dialog a').href = study === 'vessel-model' ? '#aorta' : '#registration';
-    largeModel.setAttribute('aria-label', title);
-    largeModel.src = card.href;
-    lightbox.showModal();
-    largeModel.play().catch(() => { /* Native video controls allow manual playback. */ });
+    showModel(card);
   }
   updateModels();
 }));

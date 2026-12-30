@@ -5,7 +5,8 @@
 Personal résumé and selected projects in cardiovascular imaging, preoperative planning and vascular modeling. GitHub Pages publishes the repository root from `main`. Both entry points are static. After changing the bilingual content in index.html, run `python3 build_english.py` and include the regenerated en.html. Legacy ?lang=en links remain supported.
 
 - `index.html` contains the Chinese page, English translations and links to the publications and granted patents.
-- `script.js` controls language selection, mobile navigation and the synchronized comparison player.
+- `script.js` controls language selection, mobile navigation and video playback.
+- `assets/segmentation/` contains eight 15-second H.264 clips and their WebP posters. The [segmentation demos](https://luoh15.github.io/huan-luo-portfolio/#segmentation-demos) load each MP4 on demand. Keep the 300 frames at 20 fps for frame-by-frame review. Each poster links directly to its video when JavaScript is disabled.
 - `assets/fusion/` contains matched simulation views at 15 fps and their WebP posters. Pairing by procedure progress is for offline research visualization only. It is not real-time navigation.
 - `assets/models/` contains the four 6 fps MP4 comparisons. The original GIFs are retained as source files.
 - `assets/resume/` contains the downloadable Chinese and English CVs.
