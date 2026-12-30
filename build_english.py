@@ -6,7 +6,8 @@ root = Path(__file__).resolve().parent
 html = (root / 'index.html').read_text(encoding='utf-8')
 url = 'https://luoh15.github.io/huan-luo-portfolio/'
 description = ('Huan Luo leads a medical imaging algorithm team at Boea Wisdom. '
-               'Explore cardiovascular AI, image segmentation, 3D landmark detection and interventional planning.')
+               'Cardiovascular AI projects include aortic aneurysm segmentation, '
+               'automated aortic measurement and cardiac view localization.')
 
 # The translated elements contain text only. Keep both languages for live switching.
 def translate(match):
